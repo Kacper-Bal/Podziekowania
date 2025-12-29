@@ -1,0 +1,190 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    position: relative;
+}
+
+.background-mesh {
+    margin: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 50%, #581845 0%, transparent 40%),
+        radial-gradient(circle at 90% 50%, #004d40 0%, transparent 40%),
+        linear-gradient(135deg, #1f1f1f, #121212);
+    opacity: 1;
+    z-index: 0;
+    background-size: 200% 200%;
+    animation: gradientShift 25s ease infinite alternate;
+}
+
+.background-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#3a3a3a 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.container {
+    perspective: 1000px;
+    z-index: 1;
+    padding: 20px;
+}
+
+.card {
+    background-color: rgba(30, 30, 30, 0.95); 
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    border: 1px solid #00ff7f; 
+    border-radius: 15px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.6), 0 10px 40px 0 rgba(0, 0, 0, 0.5); 
+    
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    
+    position: relative; 
+    z-index: 2;
+    overflow: hidden; 
+    
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 255, 127, 0.8), 0 15px 50px 0 rgba(0, 0, 0, 0.7);
+    border-color: #00ff7f;
+}
+
+.card-header {
+    background-color: rgba(25, 25, 25, 1); 
+    padding: 25px 40px;
+    border-bottom: 2px solid #00ff7f; 
+    text-align: center;
+}
+
+.card-header h1 {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #00ff7f;
+    text-shadow: 0 0 8px #00ff7f; 
+}
+
+.card-body {
+    padding: 40px;
+    text-align: center;
+}
+
+.card-body p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: #e0e0e0;
+    font-style: italic;
+    margin-bottom: 20px; 
+}
+
+.footer {
+    padding: 0 40px 25px 40px;
+    text-align: right;
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 1px;
+}
+
+.reveal-button {
+    display: block;
+    width: 90%;
+    margin: 0 auto 25px auto;
+    padding: 12px;
+    border: 2px solid #00ff7f;
+    border-radius: 8px;
+    background-color: rgba(0, 255, 127, 0.1);
+    color: #00ff7f;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 127, 0.5);
+}
+
+.reveal-button:hover {
+    background-color: rgba(0, 255, 127, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.7);
+    transform: scale(1.02);
+}
+
+.hidden-message {
+    max-height: 50px; 
+    margin-bottom: 0;
+    opacity: 1;
+    
+    transition: max-height 0.4s ease-in-out, margin-bottom 0.4s ease-in-out, opacity 0.4s ease;
+    
+    width: 100%;
+    text-align: center;
+    background-color: rgba(0, 255, 127, 0.4); 
+    border-top: 1px solid #00ff7f;
+    
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 0.5px;
+    
+    z-index: 10;
+}
+
+.hidden-message p {
+    padding: 15px 40px;
+    margin: 0; 
+}
+
+.hidden {
+    max-height: 0 !important; 
+    margin-bottom: 0 !important; 
+    opacity: 0 !important; 
+    padding: 0 !important;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .card-header h1 { font-size: 1.8rem; letter-spacing: 2px; }
+    .card-body p { font-size: 1rem; }
+    .card-body { padding: 30px 20px; }
+}

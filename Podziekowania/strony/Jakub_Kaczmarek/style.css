@@ -1,0 +1,228 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #1e1e1e;
+    color: #cccccc;
+    display: flex;
+    flex-direction: column; 
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#b1 {
+    background: #252526;
+    border-radius: 10px;
+    padding: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 900px;
+    box-sizing: border-box;
+    text-align: left;
+    display: none;
+    position: relative;
+    z-index: 1;
+}
+
+.h1 {
+    font-family: 'Playfair Display', serif;
+}
+
+.cd {
+    font-family: 'Source Code Pro', monospace;
+}
+
+#a1 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s ease-out;
+}
+
+.a2 {
+    padding: 40px 60px;
+    background: #003300;
+    border: 2px solid #008f11;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transform: scale(1);
+    transition: transform 0.5s ease-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#a1.fade-out .a2 {
+    transform: scale(0.9);
+}
+
+.a2 h1 {
+    font-family: 'Source Code Pro', monospace;
+    color: #008f11;
+    font-size: 2.2em;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+}
+
+.subtitle {
+    font-family: 'Source Code Pro', monospace;
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+#a3 {
+    padding: 15px 35px;
+    font-size: 1.2em;
+    background-color: #008f11;
+    color: black;
+    border: 1px solid #ffcc00;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+#a3:hover {
+    background-color: #00cc00;
+    transform: scale(1.05);
+}
+
+header h2 {
+    font-family: 'Playfair Display', serif;
+    color: #cccccc;
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.b2 {
+    width: 80px;
+    height: 2px;
+    background-color: #008f11;
+    margin: 10px auto 40px auto;
+}
+
+.b3 {
+    font-family: 'Source Code Pro', monospace;
+    color: #ffcc00;
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.c1 {
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #008f11;
+    background-color: #1a1a1a;
+    font-style: italic;
+    color: #008f11;
+    max-width: 90%;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+.c1 code {
+    color: #ffcc00;
+}
+
+.c2 {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #333;
+    border-radius: 5px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9em;
+    text-align: left;
+    color: #00bfff;
+}
+
+.c2 p {
+    margin: 5px 0;
+}
+
+#d1 h3 {
+    text-align: center;
+    color: #008f11;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-family: 'Source Code Pro', monospace;
+}
+
+.d2 {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.d3 {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.d3 h4 {
+    font-family: 'Source Code Pro', monospace;
+    color: #ffcc00;
+    font-size: 1.8em;
+    margin: 0;
+}
+
+.d3 p {
+    color: #cccccc;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 0.9em;
+    font-family: 'Source Code Pro', monospace;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ba {
+    opacity: 0;
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.bb {
+    animation-delay: 0.5s;
+}
+
+.bc {
+    animation-delay: 1.0s;
+}
+
+.bd {
+    animation-delay: 1.5s;
+}

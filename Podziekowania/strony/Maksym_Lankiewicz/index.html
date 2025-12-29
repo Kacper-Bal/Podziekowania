@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podziękowania</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-mesh"></div>
+    <div class="background-dots"></div>
+
+    <div class="container">
+        <div class="card" id="cardElement">
+            <div class="card-header">
+                <h1>Dziękuje</h1>
+            </div>
+            
+            <div class="card-body">
+                <p>
+                    "Dziękuje Panu za pracę, zaangażowanie w nauczaniu nas na egzamin oraz za cierpliwość na tych, 
+                    którym nie za bardzo chciało się zdobywać nową wiedzę nawet w dni w które nikomu się nic nie 
+                    chiało, dzięki Panu wskazówką udało się mi bardziej zrozumieć podstawy php oraz javascript."
+                </p>
+            </div>
+            
+            <div class="footer">
+                Maksym Lankiewicz
+            </div>
+
+            <button id="toggleButton" class="reveal-button" onclick="toggleMessage()">
+                ukryta wiadomość
+            </button>
+
+            <div id="hiddenMessage" class="hidden-message hidden">
+                <p>oraz za zniesienie wszystkich kurew które Pan musiał słuchać</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMessage() {
+            const message = document.getElementById('hiddenMessage');
+            const button = document.getElementById('toggleButton');
+            
+            message.classList.toggle('hidden');
+            
+            if (!message.classList.contains('hidden')) {
+                button.textContent = 'Ukryj Dedykację';
+            } else {
+                button.textContent = 'Odkryj Dedykację';
+            }
+        }
+    </script>
+    <script src="../../main.js"></script>
+
+</body>
+</html>

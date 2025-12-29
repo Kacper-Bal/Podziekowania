@@ -1,0 +1,92 @@
+:root {
+    --ink-black: #0d1b2a;
+    --prussian-blue: #1b263b;
+    --dusk-blue: #415a77;
+    --dusty-denim: #778da9;
+    --alabaster-grey: #e0e1dd;
+    --other-grey: #d6d7d3; 
+    --shadow: rgba(0, 0, 0, 0.6); 
+
+}
+body {
+    background-color: var(--ink-black);
+    color: white;
+    text-align: center;
+    justify-content: center;
+    
+}
+.header {
+    height: 20%;
+    border: 2px solid #333; 
+    padding: 16px;          
+    border-radius: 8px;
+    width: 100%;
+    text-align: center;
+}
+button{
+    background-color: #14293f;
+    border-radius: 8px; 
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+    padding: 10px 20px;
+    
+} 
+a {
+    color: rgb(255, 255, 255);
+}
+.podziekowania {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: x-large;
+}
+.podziekowania.show {
+    max-height: 1000px;
+    opacity: 1;
+    background-color: #0a1622;
+    max-width: 700px;   
+    margin: 20px auto;  
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+.footer {
+    background-color: #1b263b;
+    bottom: 0;
+    position: fixed;
+    left: 0;
+    width: 100%;
+}
+button:active {
+  transform: scale(0.97);
+}
+.zdj {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     padding-top: 15px;
+}
+.header, .podziekowania, .zdj {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.zdj img {
+    width: 550px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+}
+.smith {
+    width: 120px;
+    margin: 0;
+    flex-shrink: 0;
+}
+.podziekowania p {
+    max-width: 600px;   
+    text-align: left;   
+    line-height: 1.6;
+}

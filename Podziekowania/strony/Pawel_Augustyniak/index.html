@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pawel.css">
+    <title>Document</title>
+</head>
+<body>
+    <section class="header"> Podziękowania dla Pana Dawida </section>
+    <section class="zdj"> 
+        <img src="pobrane.jpg"> 
+        <a href="https://loldle.net/"> Loldle jako taka mała tradycja z zajęć :D </a>
+    </section>
+    <button onclick="rozwin()"> Dziękuję </button>
+    <section class="podziekowania">
+        <img src="smith.png" class="smith"> 
+        Chciałbym Panu podziękować z całego serca za poświęcony czas, cierpliwość i chęci do nauczenia nas czegoś nowego, przyszłościowego i potrzebnego do rozwijania się w tym kierunku. Dziękuję że codziennie znosił Pan nasze marudzenie, przekleństwa i że każdemu z nas tłumaczył jak debilom często to samo. Mimo że mieliśmy z Panem tylko półtora roku, to napewno zapamiętamy Pana jako najlepszego nauczyciela który nas przygotował do egzaminu.❤️
+    </section>
+    <script> 
+        function rozwin(){
+             let x = document.getElementsByClassName("podziekowania")[0];
+             x.classList.toggle("show");
+        }
+    </script>
+    <section class="footer"> PS: Przepraszam za wszystkie przekleństwa :3</section>
+    <script src="../../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+:root {
+    --ink-black: #0d1b2a;
+    --prussian-blue: #1b263b;
+    --dusk-blue: #415a77;
+    --dusty-denim: #778da9;
+    --alabaster-grey: #e0e1dd;
+    --other-grey: #d6d7d3; 
+    --shadow: rgba(0, 0, 0, 0.6); 
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--ink-black);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-content {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-title {
+    font-size: 4rem;
+    color: var(--alabaster-grey);
+    text-shadow: 3px 3px 0px var(--prussian-blue);
+    letter-spacing: 1px;
+    
+}
+
+.subtitle {
+    color: var(--dusty-denim);
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    font-weight: 300;
+}
+
+.ramka {
+    background-color: var(--alabaster-grey);
+    padding: 15px 15px 50px 15px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    box-shadow: 0 10px 30px var(--shadow);
+    position: relative;
+    margin-top: 2rem;
+    transition: transform 0.3s ease;
+    width: auto; 
+    max-width: 90vw;
+}
+
+.ramka:hover {
+    transform: rotate(0deg) scale(1.02);
+    z-index: 10;
+}
+
+.placeholder {
+    width: 800px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border: 2px solid var(--dusk-blue);
+}
+
+.pinezka {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 30% 30%, var(--dusty-denim), var(--prussian-blue));
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 2px 2px 5px var(--shadow);
+    z-index: 5;
+}
+
+.kafelki-grid{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding-bottom: 100px;
+}
+
+.kafelek {
+    background-color: var(--alabaster-grey); 
+    color: var(--ink-black);
+    width: 250px;
+    height: 250px;
+    padding: 20px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.kafelek h3 {
+    color: var(--prussian-blue);
+    margin-bottom: 1rem;
+    font-weight: bold;
+    font-size: 2rem;
+    border-bottom: 3px solid var(--dusty-denim);
+    padding-bottom: 5px;
+}
+
+.kafelek:nth-child(5n + 1) {
+    transform: rotate(-3deg);
+    background-color: var(--alabaster-grey);
+    margin-top: 0px;
+}
+
+.kafelek:nth-child(5n + 2) {
+    transform: rotate(3deg);
+    background-color: var(--other-grey);
+    margin-top: 5px; 
+}
+
+.kafelek:nth-child(5n + 3) {
+    transform: rotate(-1deg);
+    background-color: var(--alabaster-grey);
+    margin-top: -10px;
+}
+
+.kafelek:nth-child(5n + 4) {
+    transform: rotate(-2deg);
+    background-color: var(--other-grey);
+    margin-top: 10px;
+}
+
+.kafelek:nth-child(5n + 5) {
+    transform: rotate(2deg);
+    background-color: var(--alabaster-grey);
+    margin-top: -5px;
+}
+
+.kafelek:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 100;
+    box-shadow: 0 15px 30px var(--shadow);
+    background-color: white; 
+    cursor: pointer;
+}
+
+.kafelek:hover h3 {
+    color: var(--dusk-blue);
+    border-color: var(--prussian-blue);
+}
+
+.main-header {
+    background-color: var(--ink-black);
+    padding: 10px 30px;
+    border-bottom: 2px solid var(--dusk-blue);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-home {
+    color: var(--alabaster-grey);
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 10px 30px;
+    border: 1px solid var(--dusk-blue);
+    border-radius: 30px;
+    background-color: var(--prussian-blue);
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.nav-home:hover {
+    background-color: var(--dusk-blue);
+}
+
+.nav-arrow {
+    background-color: var(--prussian-blue);
+    color: var(--alabaster-grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.8rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--dusk-blue);  
+    transition: background-color 0.2s;
+}
+
+.nav-arrow:hover {
+    background-color: var(--dusk-blue);
+}
+

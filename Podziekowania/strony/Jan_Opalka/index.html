@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at top, #222 0%, #0b0b0b 70%);
+        }
+
+        textarea {
+            position: relative !important;
+            width: 40%;
+            height: 400px;
+            background: linear-gradient(180deg, #1b1919, #131313);
+            padding: 20px;
+            font-family: 'Comic Sans MS';
+            font-size: 37px;
+            text-align: center;
+            color: #fce300;
+            resize: none;
+            outline: none;
+            user-select: none;
+        }
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .mario {
+            position: fixed !important;
+            width: 80px;
+            transition: transform 0.25s;
+        }
+
+        .jump {
+            transform: translateY(-300px);
+        }
+
+        .jumpRight {
+            transform: translateY(-300px) scaleX(-1);
+        }
+
+        .right {
+            transform: scaleX(-1);
+        }
+
+        footer {
+            background: none;
+            bottom: 0;
+            position: fixed;
+            color: #ebdb51;
+            padding: 20px;
+            font-size: 20px;
+        }
+        button {
+            padding: 20px;
+            font-size: 20px;
+        }
+        div#buttons {
+            position: fixed;
+            margin-top: 600px;
+        }
+    </style>
+</head>
+<body>
+    <span class="container">
+    <textarea></textarea>
+    <div id="buttons">
+        <button>STOP</button><button>RESUME</button>
+    </div>
+    <footer>Przygotował Jan Opałka</footer>
+    </span>
+    <script>
+        function createMario() {
+            const mario = document.createElement("div");
+            mario.classList.add("mario");
+
+            const img = document.createElement("img");
+            img.src = "mario-staying.png";
+            mario.appendChild(img);
+
+
+            const hazard = Math.floor(Math.random() * 2);
+            const v = Math.floor(Math.random() * 600);
+            const h = Math.floor(Math.random() * 800);
+
+            if (hazard === 0) {
+                mario.style.left = `${v}px`;
+            }
+            else {
+                mario.style.right = `${v}px`;
+                mario.classList.add("right");
+            }
+
+            mario.style.bottom = `${h}px`;
+            document.body.appendChild(mario);
+        }    
+        let counter = 0;
+        let clicks = 0;
+        let interval;
+        const textarea = document.querySelector("textarea");
+        textarea.focus();
+            const napis = [
+                "D","z","i","ę","k","u","j","e","m","y"," ",
+                "z","a"," ",
+                "p","ó","ł","t","o","r","a","r","o","c","z","n","e"," ",
+                "w","s","p","a","r","c","i","e"," ",
+                "p","r","z","y"," ",
+                "n","a","u","c","e","!"
+            ];
+        function startAction() {
+            if(interval) {
+                return;
+            }
+            interval = setInterval(() => {
+                document.querySelector("textarea").innerHTML += napis[counter];
+                textarea.selectionStart = textarea.value.length;
+                textarea.focus();
+                textarea.scrollTop = textarea.scrollHeight;
+                counter += 1;
+                if(counter % 8 == 0) {
+                    createMario();
+                }
+                if (counter == 48) {
+                    document.querySelector("textarea").innerHTML += "\n";
+                    counter = 0;
+                }
+                clicks += 1;
+                if(clicks % 10 == 0) {
+                    document.querySelectorAll("div.mario").forEach(mario => {
+                        const img = mario.querySelector("img");
+                        img.src = "mario-jumping.png";
+                        if(mario.classList.contains("right")) {
+                            mario.classList.remove("right");
+                            mario.classList.add("jumpRight");
+                            setTimeout(() => {
+                                mario.classList.remove("jumpRight");
+                                mario.classList.add("right");
+                                img.src = "mario-staying.png";
+                            }, 300);
+                        }
+                        else {
+                            mario.classList.add("jump");
+                            setTimeout(() => {
+                                mario.classList.remove("jump");
+                                img.src = "mario-staying.png";
+                            }, 300);
+                        }
+                    });
+                }
+            }, 100);
+        }
+            document.querySelectorAll("button").forEach(button => {
+                button.addEventListener("click", () => {
+                    if(button.innerHTML == "STOP") {
+                        clearInterval(interval);
+                        interval = null;
+                    }
+                    if(button.innerHTML == "RESUME") {
+                        startAction();
+                    }
+                });
+            });
+        startAction();
+    </script>
+    <script src="../../main.js"></script>
+
+</body>
+</html>

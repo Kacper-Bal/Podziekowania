@@ -1,0 +1,68 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to left, #ca5704, #60074a);
+}
+
+.container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.thank-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 435px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: white solid 5px;
+}
+
+.thank-box summary {
+    list-style: none;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+    color: rgb(255, 251, 0);
+    background: linear-gradient(to right, #ca5704, #60074a);
+    border-radius: 4px;    
+    transition: background 0.3s, transform 0.2s;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.thank-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.thank-box summary:hover {
+    transform: scale(1.03);
+    background: linear-gradient(to right, #ca5704, #60074a);
+}
+
+.content {
+    padding: 20px;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: #f9f9f9;
+}
+
+.hint {
+    font-size: 13px;
+    font-weight: normal;
+    margin-left: 8px;
+    opacity: 0.85;
+    white-space: nowrap;
+}
